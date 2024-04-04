@@ -258,16 +258,12 @@ Returns all the spots.
       "Books": [
         {
           "id": 1,
-          "title": "Harry Potter and the Prisoner of Azkaban,
+          "title": "Harry Potter and the Prisoner of Azkaban",
           "author": "J.K. Rowling",
           "genre": "Fantasy",
           "publicationDate": "July 8, 1999",
           "isbn": "9780439655484",
-          "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year 
-                          at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the 
-                          summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets 
-                          to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the 
-                          sinister prison guards of Azkaban have been called in to guard the school...",
+          "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
           "coverImageUrl": "[image url](https://images-na.ssl-images amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg)",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
