@@ -1,6 +1,6 @@
 # `pizzareads`
 
-## API Documentation
+### API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
@@ -62,8 +62,9 @@ Returns the information about the current user that is logged in.
         "firstName": "John",
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
-      } 
+        "username": "JohnSmith",
+        "totalBooksRead": 2
+      }
     }
     ```
 
@@ -113,7 +114,7 @@ information.
         "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
-      } 
+      }
     }
     ```
 
@@ -239,7 +240,7 @@ user's information.
 
 ### Get all Books
 
-Returns all the spots.
+Returns all the books.
 
 * Require Authentication: false
 * Request
@@ -265,16 +266,15 @@ Returns all the spots.
           "isbn": "9780439655484",
           "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
           "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg",
+          "totalPages": 435,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
       ]
     }
     ```
-
-### Get all Books owned by the Current User
-
-Returns all the spots owned (created) by the current user.
+<!-- ### Get all Books owned by the Current User
+Returns all the books owned (created) by the current user.
 
 * Require Authentication: true
 * Request
@@ -300,17 +300,17 @@ Returns all the spots owned (created) by the current user.
           "isbn": "9780439655484",
           "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
           "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg",
+          "totalPages": 435,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "total": 10
         }
       ]
     }
-    ```
+    ``` -->
 
 ### Get details of a Book from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a book specified by its id.
 
 * Require Authentication: false
 * Request
@@ -334,6 +334,7 @@ Returns the details of a spot specified by its id.
           "isbn": "9780439655484",
           "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
           "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg",
+          "totalPages": 435,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
      }
@@ -351,28 +352,69 @@ Returns the details of a spot specified by its id.
     }
     ```
 
-### Add a Book
+## BOOK SHELVES
+### Get User's Book Shelves
 
-Creates and returns a new book.
+Returns all the book shelves belonging to a specific user.
 
-* Require Authentication: true
+* Require Authentication: false
 * Request
-  * Method: POST
-  * URL: '/api/books'
+  * Method: GET
+  * URL: '/api/shelf/:userId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-     {
-        "title": "Harry Potter and the Prisoner of Azkaban",
-        "author": "J.K. Rowling",
-        "genre": "Fantasy",
-        "publicationDate": "July 8, 1999",
-        "isbn": "9780439655484",
-        "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
-        "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg"
-      }
+    {
+      "Shelves": [
+        {
+        "shelfId": 1,
+        "userId": 1,
+        "shelfName": "Currently Reading",
+        "description": "Books currently reading.",
+        "isDefault": true
+        },
+        {
+          "shelfId": 2,
+          "userId": 1,
+          "shelfName": "Finished Reading",
+          "description": "Finished Books.",
+          "isDefault": true
+        },
+        {
+          "shelfId": 3,
+          "userId": 1,
+          "shelfName": "To Read",
+          "description": "Books to read in the future.",
+          "isDefault": false
+        }
+      ]
+    }
+    ```
+
+
+### Create a book shelf
+Create a new book shelf for user.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: POST
+  * URL: '/api/shelf'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "shelfName": "New Shelf",
+      "description": "Description of the new shelf."
+    }
     ```
 
 * Successful Response
@@ -383,17 +425,14 @@ Creates and returns a new book.
 
     ```json
     {
-      "id": 1,
-      "title": "Harry Potter and the Prisoner of Azkaban",
-      "author": "J.K. Rowling",
-      "genre": "Fantasy",
-      "publicationDate": "July 8, 1999",
-      "isbn": "9780439655484",
-      "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
-      "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg",
+      "shelfId": 4,
+      "userId": 1,
+      "shelfName": "New Shelf",
+      "description": "Description of the new shelf.",
+      "isDefault": false,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-     }
+      "updatedAt": "2021-11-19 20:39:36"
+    }
     ```
 
 * Error Response: Body validation error
@@ -406,12 +445,1271 @@ Creates and returns a new book.
     {
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
-        "title": "Title is required",
-        "author": "Author is required",
-        "genre": "Genre is required",
-        "publicationDate": "Publication date is required",
-        "isbn": "ISBN is not valid",
-        "description": "Description is required",
-        "coverImageUrl": "Cover image is required"
+        "shelfName": "Shelf name is required."
       }
     }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Update Book Shelf
+Update the details of an existing book shelf.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user & shelf  cannot be default=true
+* Request
+  * Method: PUT
+  * URL: '/api/shelf/:shelfId'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "shelfName": "Updated Shelf Name",
+      "description": "Updated description of the shelf."
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "shelfId": 4,
+      "userId": 1,
+      "shelfName": "Updated Shelf Name",
+      "description": "Updated description of the shelf.",
+      "isDefault": false,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "shelfName": "Shelf Name is required. || Shelf Name cannot be more than 30 characters.",
+        "description": "Description cannot be more than 50 characters.",
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Shelf with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book shelf couldn't be found"
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Delete Book Shelf
+
+Deletes a book shelf belonging to a user.
+
+* Require Authentication: true
+* Require proper authorization: Book shelf must belong to the current user & shelf  cannot be default=true
+* Request
+  * Method: DELETE
+  * URL: '/api/shelf/:shelfId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted."
+    }
+    ```
+
+* Error response: Couldn't find a Book Shelf with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book shelf couldn't be found"
+    }
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+## BOOK SHELF BOOKS
+
+### Get all books on shelf
+Return all books on a specific shelf belonging to the logged-in user.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: GET
+  * URL: '/api/shelf/:shelfId/books'
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "ShelfBooks": [
+        {
+          "id": 1,
+          "shelfId": 1,
+          "bookId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+          "Book": {
+            "id": 1,
+            "title": "Harry Potter and the Prisoner of Azkaban",
+            "author": "J.K. Rowling",
+            "genre": "Fantasy",
+            "publicationDate": "1999-07-08",
+            "isbn": "9780439655484",
+            "description": "Harry Potter, along with his best friends, Ron and Hermione, is about to start his third year at Hogwarts School of Witchcraft and Wizardry. Harry can't wait to get back to school after the summer holidays. (Who wouldn't if they lived with the horrible Dursleys?) But when Harry gets to Hogwarts, the atmosphere is tense. There's an escaped mass murderer on the loose, and the sinister prison guards of Azkaban have been called in to guard the school...",
+            "coverImageUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630547330i/5.jpg",
+            "totalPages": 435,
+            "createdAt": "2021-11-19 20:39:36",
+            "updatedAt": "2021-11-19 20:39:36"
+          }
+        },
+        {
+          "id": 2,
+          "shelfId": 1,
+          "bookId": 2,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+          "Book": {
+            "id": 2,
+            "title": "Another Book",
+            "author": "Jane Smith",
+            "genre": "Non-fiction",
+            "publicationDate": "2024-03-01",
+            "isbn": "9780987654321",
+            "description": "Lorem ipsum dolor sit amet...",
+            "coverImageUrl": "http://example.com/another_cover_image.jpg",
+            "totalPages": 100,
+            "createdAt": "2021-11-19 20:39:36",
+            "updatedAt": "2021-11-19 20:39:36"
+          }
+        }
+      ]
+      "total": 2
+    }
+    ```
+
+* Error response: Couldn't find a Book Shelf with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book shelf couldn't be found"
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Add a book to a shelf
+Add a book to a specific book shelf belonging to the logged-in user.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: POST
+  * URL: '/api/shelf/:shelfId/books'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "bookId": 1
+    }
+
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "shelfId": 3,
+      "bookId": 1,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "shelfName": "Book ID is required."
+      }
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Move Book between shelves (Update)
+Move a book to another book shelf belonging to the logged-in user.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: PUT
+  * URL: '/api/shelf/:shelfId/move-book/:bookId'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "shelfId": 3
+    }
+
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book moved from shelf 1 to shelf 3 successfully."
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "shelfId": "Shelf ID is required."
+      }
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Move Book to Finished shelf
+Move a book from the "Currently Reading" shelf to the "Finished Reading" shelf for the logged-in user, with validation to ensure reading progress is complete.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: PUT
+  * URL: '/api/shelf/:shelfId/move-to-finished'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3
+    }
+
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book moved to Finished Reading shelf successfully."
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "error": "Unable to move book. Please ensure you have updated your reading progress first."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Delete Book from shelf
+Delete a book from a book shelf belonging to the logged-in user.
+
+* Require Authentication: true
+* Require proper authorization: book shelf must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: '/api/shelf/:shelfId/books/:bookId'
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book successfully removed from shelf."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Book not found."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+
+## BOOK PROGRESS
+### Get User's Book Progress
+Returns reading progress for all books belonging to a specific user.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: 'api/progress/:userId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "BookProgress": [
+        {
+          "id": 1,
+          "userId": 1,
+          "bookId": 1,
+          "pagesRead": 435,
+          "createdAt": "2024-04-01T12:00:00Z",
+          "updatedAt": "2024-04-05T12:00:00Z"
+        },
+        {
+          "id": 2,
+          "userId": 1,
+          "bookId": 2,
+          "pagesRead": 50,
+          "createdAt": "2024-04-01T12:00:00Z",
+          "updatedAt": "2024-04-05T12:00:00Z"
+        }
+      ]
+    }
+    ```
+
+### Add Book Progress
+Add reading progress for a specific book belonging to a user.
+
+* Require Authentication: true
+* Require proper authorization: book must belong to the current user's book shelf
+* Request
+  * Method: POST
+  * URL: '/api/progress'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "bookId": 1,
+      "pagesRead": 50
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "userId": 1,
+      "bookId": 1,
+      "pagesRead": 50,
+      "createdAt": "2024-04-01T12:00:00Z",
+      "updatedAt": "2024-04-05T12:00:00Z"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "bookId": "Book ID is required.",
+        "pagesRead": "Pages Read is required."
+      }
+    }
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Update Book Progress
+Update reading progress for a specific book belonging to a user.
+
+* Require Authentication: true
+* Require proper authorization: book progress must belong to the current user
+* Request
+  * Method: PUT
+  * URL: '/api/bookprogress/:bookProgressId'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pagesRead": 435,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "bookId": 1,
+      "pagesRead": 435,
+      "createdAt": "2024-04-01T12:00:00Z",
+      "updatedAt": "2024-04-05T12:00:00Z"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "bookId": "Book ID is required.",
+        "pagesRead": "Pages Read is required."
+      }
+    }
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Delete Book Progress
+Delete reading progress for a specific book belonging to a user.
+
+* Require Authentication: true
+* Require proper authorization: book progress must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: '/api/bookprogress/:bookProgressId'
+  * Headers:
+    * Content-Type: application/json
+  * Body: None
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Reading progress deleted successfully."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+## COUPONS
+
+### Get Coupons for a user
+Return the available coupons for the logged-in user
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: GET
+  * URL: 'api/coupons'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "couponId": 1,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!"
+      }
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Redeem Coupon
+IF eligible logged-in user can redeem a coupon
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: PUT
+  * URL: 'api/coupons/:couponId'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+
+      {
+        "message": "Coupon has been successfully redeemed."
+      }
+
+
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Get Redeemed Coupons for a user
+Return the available coupons for the logged-in user
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: GET
+  * URL: 'api/coupons/redeemed'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "couponId": 1,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!"
+      }
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+##F### Get Coupons for a user
+Return the available coupons for the logged-in user
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: GET
+  * URL: 'api/coupons'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "couponId": 1,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!"
+      },
+      {
+        "couponId": 2,
+        "couponName": "Discount Coupon",
+        "couponCode": "DISCOUNT456",
+        "couponDescription": "Get 50% off on your next purchase."
+      }
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+## FRIENDS
+### Get all friends of the logged-in user.
+Return the friends of the logged-in user
+
+* Require Authentication: true
+* Require Authorization: User can only view their own friends
+* Request
+  * Method: GET
+  * URL: 'api/friends'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "id": 1,
+        "username": "friend1"
+      },
+      {
+        "id": 2,
+        "username": "friend2"
+      }
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Send Friend Request
+Send friend request to the specified user.
+
+* Require Authentication: true
+* Require Authorization: User can only send 1 friend request to a user.
+* Request
+  * Method: POST
+  * URL: 'api/friends/:friendId/send-request'
+  * Body:
+    ```json
+    {
+      "message": "Optional message"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Friend request sent successfully!"
+    }
+    ```
+* Error Response: Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend not found."
+    }
+    ```
+
+* Error Response: Conflict
+  * Status Code: 409
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend request already exists || user is already your friend."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Accept Friend Request
+Accept a friend request by requestId.
+
+* Require Authentication: true
+* Require Authorization: User can only view their own friends
+* Request
+  * Method: PUT
+  * URL: 'api/friends/accept-request/:requestId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Friend request accepted successfully!"
+    }
+    ```
+* Error Response: Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend not found."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Reject Friend Request
+Reject a friend request by requestId.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: 'api/friends/reject-request/:requestId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 204
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Friend request rejected."
+    }
+    ```
+* Error Response: Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend not found."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+### Remove Friend
+Remove a specified user from the friend list
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: 'api/friends/remove/:friendId'
+  * Body: None
+
+* Successful Response
+  * Status Code: 204
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Friend removed."
+    }
+    ```
+* Error Response: Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friend not found."
+    }
+    ```
+
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
