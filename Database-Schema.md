@@ -1,1 +1,1 @@
-![PizzaReads](https://github.com/traceybee23/PizzaReads/assets/129795744/995315a2-d682-47b2-99de-1f86129fc8af)
+![PizzaReads](https://github.com/traceybee23/PizzaReads/assets/129795744/9e566220-ea67-461b-853a-b5d8fd68567f)
