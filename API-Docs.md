@@ -1713,3 +1713,97 @@ Remove a specified user from the friend list
       "message": "Authentication required"
     }
     ```
+
+### Get Friend's Book Progress
+Returns reading progress for all logged-in user's friends.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: 'api/friends/progress'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Friends": [
+        {
+          "id": 1,
+          "username": "friend1",
+          "currentlyReading": [
+            {
+              "bookId": 1,
+              "title": "Book 1",
+              "author": "Author 1",
+              "pagesRead": 100,
+              "totalPages": 200,
+              "progressPercentage": 50
+            },
+            {
+              "bookId": 2,
+              "title": "Book 2",
+              "author": "Author 2",
+              "pagesRead": 25,
+              "totalPages": 100,
+              "progressPercentage": 25
+            }
+          ],
+          "booksFinished": [
+            {
+              "bookId": 3,
+              "title": "Book 3",
+              "author": "Author 3",
+              "pagesRead": 200,
+              "totalPages": 200,
+              "progressPercentage": 100
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "username": "friend2",
+          "currentlyReading": [
+            {
+              "bookId": 4,
+              "title": "Book 4",
+              "author": "Author 4",
+              "pagesRead": 75,
+              "totalPages": 150,
+              "progressPercentage": 50
+            }
+          ],
+          "booksFinished": []
+        }
+      ]
+    }
+
+    ```
+
+* Error Response: Not Found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Friends not found."
+    }
+    ```
+    
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
