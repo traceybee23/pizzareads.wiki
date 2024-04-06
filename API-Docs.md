@@ -642,6 +642,117 @@ Return the available coupons for the logged-in user
     ```
 
 ## USER COUPONS
+### Get All Coupons owned by a user
+Return the coupons owned by the logged-in user
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: GET
+  * URL: 'api/coupons/current'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "couponId": 1,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!",
+        "redeemedDate": "2024-04-05T12:00:00Z"
+      },
+      {
+        "couponId": 2,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!",
+        "redeemedDate": null
+      }
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
+### Get Redeemed Coupons for a user
+Return the already redeemed coupons for the logged-in user
+
+* Require Authentication: true
+* Require Authorization: If user has read x amount of books
+* Request
+  * Method: GET
+  * URL: 'api/coupons/redeemed'
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    [
+      {
+        "couponId": 1,
+        "couponName": "Free Pizza",
+        "couponCode": "PIZZA123",
+        "couponDescription": "Get a free pizza on your next order!",
+        "redeemedDate": "2024-04-05T12:00:00Z"
+      },
+    ]
+    ```
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+
 ### Add Coupons to a user's profile
 Add the coupon to the user's profile
 
@@ -704,7 +815,7 @@ IF eligible logged-in user can redeem a coupon
 * Request
   * Method: PUT
   * URL: 'api/coupons/:couponId'
-  * Body: none
+  * Body: None
 
 * Successful Response
   * Status Code: 200
@@ -715,61 +826,11 @@ IF eligible logged-in user can redeem a coupon
     ```json
 
       {
-        "message": "Coupon has been successfully redeemed."
+        "couponId": 1,
+        "redeemedDate": "2024-04-05T12:00:00Z"
       }
 
 
-    ```
-* Error Response: Require authentication
-  * Status Code: 401
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-* Error Response: Require proper authorization
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Forbidden"
-    }
-    ```
-
-### Get Redeemed Coupons for a user
-Return the already redeemed coupons for the logged-in user
-
-* Require Authentication: true
-* Require Authorization: If user has read x amount of books
-* Request
-  * Method: GET
-  * URL: 'api/coupons/redeemed'
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    [
-      {
-        "couponId": 1,
-        "couponName": "Free Pizza",
-        "couponCode": "PIZZA123",
-        "couponDescription": "Get a free pizza on your next order!",
-        "redeemedDate": "2024-04-05T12:00:00Z"
-      },
-    ]
     ```
 * Error Response: Require authentication
   * Status Code: 401
@@ -844,7 +905,7 @@ Logged-in user can delete a redeemed a coupon
     }
     ```
 
-## BOOK SHELVES
+## BOOK SHELVES [Target MVP]
 ### Get User's Book Shelves
 
 Returns all the book shelves belonging to a specific user.
@@ -1115,7 +1176,7 @@ Deletes a book shelf belonging to a user.
     }
     ```
 
-## BOOK SHELF BOOKS
+## BOOK SHELF BOOKS [Target MVP]
 
 ### Get all books on shelf
 Return all books on a specific shelf belonging to the logged-in user.
@@ -1494,7 +1555,7 @@ Delete a book from a book shelf belonging to the logged-in user.
     ```
 
 
-## FRIENDS
+## FRIENDS [Target MVP]
 ### Get all friends of the logged-in user.
 Return the friends of the logged-in user
 
