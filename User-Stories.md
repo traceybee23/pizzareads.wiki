@@ -1,4 +1,4 @@
-# Index Page
+## Index Page
 
 As a LOGGED OUT user on the '/' page 
 1. I want to be presented with a search bar to search all books in database
