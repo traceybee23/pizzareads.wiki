@@ -356,7 +356,7 @@ Returns reading progress for all books belonging to a specific user.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: 'api/progress/:userId'
+  * URL: 'api/progress/user/:userId'
   * Body: none
 
 * Successful Response
